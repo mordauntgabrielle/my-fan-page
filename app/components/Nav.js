@@ -1,10 +1,18 @@
-import Link from "next/link";
+import Link from 'next/link';
+import styles from './Nav.module.css';
 
 export default function Nav() {
   return (
-    <nav style={{ display: "flex", gap: "16px", marginBottom: "1rem" }}>
-      <Link href="/">Home</Link>
-      <Link href="/about">About</Link>
+    <nav className={styles.dockWrapper}>
+      <div className={styles.dockContainer}>
+        <Link href="/" className={styles.dockLink}>
+          Home
+        </Link>
+        <div className={styles.divider}></div>
+        <Link href="/about" className={styles.dockLink}>
+          About
+        </Link>
+      </div>
     </nav>
   );
 }

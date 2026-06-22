@@ -1,3 +1,12 @@
+:root {
+  --bg-main: #fafafa;
+  --bg-card: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --accent-gold: #ffb800;
+  --card-shadow-smooth: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,13 +14,31 @@
 }
 
 body {
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
-  color: #1a1a2e;
-  background: #f6f7fb;
-  padding: 2rem;
+  background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f3f4f6 100%);
+  background-attachment: fixed;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1 {
-  font-size: 2.5rem;
+::selection {
+  background: rgba(0, 0, 0, 0.07);
+  color: var(--text-primary);
+}
+
+@keyframes fluidReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animateEntrance {
+  animation: fluidReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
 }

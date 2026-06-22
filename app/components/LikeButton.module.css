@@ -1,0 +1,57 @@
+.likeWrapper {
+  display: inline-block;
+  position: relative;
+  z-index: 99 !important;
+  cursor: pointer;
+}
+
+.hiddenInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.likeBox {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.heartShape {
+  width: 15px;
+  height: 15px;
+  transition: all 0.2s ease;
+}
+
+.likeWrapper:hover .likeBox {
+  transform: scale(1.08);
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.hiddenInput:checked + .likeBox {
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+  animation: structuralSpring 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hiddenInput:checked + .likeBox .heartShape {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+@keyframes structuralSpring {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
